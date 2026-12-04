@@ -55,7 +55,6 @@ class BM25(TFIDF):
                 # Looks up the index of the term in the matrix
                 column = self.term_to_index[term]
 
-                # BM25 formular: IDF(q) * ( f(q,d) * (k1 + 1) ) / ( f(q,d) + k1 * (1 - b + b * DocumentLength / avarageDocumentLength))
                 matrix[row, column] = self.idf[term] *(termFrequency * (self.k1 + 1)) / (termFrequency + self.k1 * (1 - self.b + (self.b * self.document_lengths[document] / self.average_document_length)))
 
         return matrix
@@ -63,7 +62,6 @@ class BM25(TFIDF):
     def GetUpdatedIDF(self):
 
         # BM25 IDF from the assignment log((N + 1) / (n + 0.5))
-        # Calculate the updated IDF for BM25 using this formula: IDF(q_i) = log( (N + 1) / (n(q_i) + 0.5) )
         idf = {term: np.log((self.number_of_documents + 1) / (df + 0.5)) for term, df in self.document_frequencies.items()}
         
         return idf
